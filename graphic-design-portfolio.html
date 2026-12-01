@@ -46,12 +46,10 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         --ink-soft: #6f5b43;
         --accent: #8c1d2f;
         --price: #8c1d2f;
-      }
-      @media (prefers-color-scheme: dark) {#embedded-menu{
+      }@media (prefers-color-scheme: dark){#embedded-menu{
           --stage-bg: linear-gradient(155deg, #8a3b12 0%, #572407 55%, #2a1206 100%);
           --stage-fg: #e8dcc4;
-        }}
-#embedded-menu, #embedded-menu * { box-sizing: border-box; }#embedded-menu .stage{
+        }}#embedded-menu, #embedded-menu *{ box-sizing: border-box; }#embedded-menu .stage{
         position: relative;
         z-index: 1;
         min-height: 100dvh;
@@ -64,9 +62,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         position: absolute; width: 1px; height: 1px;
         margin: -1px; padding: 0; overflow: hidden;
         clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-      }
-
-      /* ---------- Book: one page at a time, printed on both sides ----------
+      }/* ---------- Book: one page at a time, printed on both sides ----------
          The book sits in a window exactly one page wide. Inside the window
          the whole book — turned sheets stacked on the left of the spine,
          unturned sheets on the right — slides by one page width so the page
@@ -81,8 +77,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         width: min(94vw, 480px);
         height: min(84dvh, 700px);
         min-height: 510px;
-      }
-      /* Clean edges all around: no page-block strip on the side, bottom
+      }/* Clean edges all around: no page-block strip on the side, bottom
          or any other edge — nothing striped or ridged sticks out past
          the cover anywhere. The book's own soft shadow is a single
          cheap box-shadow on the clipped book itself (see .book-clip),
@@ -96,35 +91,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         user-select: none;
         -webkit-user-select: none;
         cursor: grab;
-      }#embedded-menu .book-clip.on-left{ border-radius: 13px 5px 5px 13px; }#embedded-menu .book-clip:active{ cursor: grabbing; }#embedded-menu .book-clip img{ -webkit-user-drag: none; }
-
-      /* ---------- Page curl layer (Apple Books-style turn) ----------
-         While a sheet turns, this frame-sized layer draws the curl above
-         the book: the destination page underneath, the turning page
-         clipped to the flat part left of the fold, and the folded-over
-         part showing the turning page mirrored and faded — its paper
-         back — with light along the fold and the curl's shadow falling
-         on the page beneath. The book itself only changes state at the
-         end of the turn, underneath the final curl frame. */#embedded-menu .curl-layer{
-        position: absolute; inset: 0; z-index: 3;
-        overflow: hidden; border-radius: inherit;
-        pointer-events: none; display: none;
-      }#embedded-menu .curl-layer.on{ display: block; }#embedded-menu .curl-under, #embedded-menu .curl-flat{ position: absolute; inset: 0; overflow: hidden; }#embedded-menu .curl-flap{ position: absolute; top: 0; bottom: 0; overflow: hidden; }#embedded-menu .curl-layer .face{
-        backface-visibility: visible; -webkit-backface-visibility: visible;
-      }#embedded-menu .curl-layer .shade{ opacity: 0 !important; transition: none; }
-      /* Light curl shading: one narrow shadow gradient only — no extra
-         highlight layer and no second shadow layer to paint per frame. */#embedded-menu .curl-shadow-r{
-        position: absolute; top: 0; bottom: 0; width: 56px;
-        background: linear-gradient(90deg, rgba(43, 24, 6, 0.30), rgba(43, 24, 6, 0));
-        opacity: 0;
-      }#embedded-menu .curl-shadow-f, #embedded-menu .curl-hilite{ display: none; }#embedded-menu .curl-flap-shade{
-        position: absolute; inset: 0;
-        background: linear-gradient(90deg, rgba(74, 48, 16, 0.30) 0%, rgba(255, 252, 240, 0.30) 78%, rgba(90, 60, 20, 0.32) 100%);
-      }
-      /* The cloned pages inside the curl layer drop their heavy inset
-         and drop shadows — flat, cheap paint while the page is moving. */#embedded-menu .curl-layer .face, #embedded-menu .curl-layer .page, #embedded-menu .curl-layer .taped, #embedded-menu .curl-layer .taped::before{
-        box-shadow: none !important;
-      }#embedded-menu .curl-layer .cover h1, #embedded-menu .curl-layer .cover .numeral{ text-shadow: none; }#embedded-menu .book{
+      }#embedded-menu .book-clip.on-left{ border-radius: 13px 5px 5px 13px; }#embedded-menu .book-clip:active{ cursor: grabbing; }#embedded-menu .book-clip img{ -webkit-user-drag: none; }#embedded-menu .book{
         position: absolute; inset: 0;
         perspective: 1400px;
         transition: transform 0.38s cubic-bezier(0.25, 0.7, 0.3, 1);
@@ -132,15 +99,13 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         position: absolute; inset: 0;
         z-index: 2;
         border-radius: 6px 14px 14px 6px;
-      }
-      /* the page block filling the right of the spine, beneath the sheets */#embedded-menu .block{
+      }/* the page block filling the right of the spine, beneath the sheets */#embedded-menu .block{
         position: absolute; inset: 0;
         z-index: 1;
         border-radius: 6px 14px 14px 6px;
         background: linear-gradient(90deg, #e9dcba, #f5ecd2 14%, #f5ecd2 86%, #e3d3a9);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      }
-      /* the same page block on the left of the spine, beneath the turned
+      }/* the same page block on the left of the spine, beneath the turned
          sheets — it fills the frame beside the spine while the very first
          sheet is mid-turn, before any turned sheet has landed there */#embedded-menu .block.left{
         left: -100%; right: auto;
@@ -171,9 +136,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         background: #1a0d05;
         opacity: 0;
         transition: opacity 0.38s ease;
-      }#embedded-menu .sheet.flipped .face.front .shade{ opacity: 0.16; }#embedded-menu .face.back .shade{ opacity: 0.16; }#embedded-menu .sheet.flipped .face.back .shade{ opacity: 0; }
-
-      /* spine shading on paper faces */#embedded-menu .paper{ background: var(--paper); color: var(--ink); }#embedded-menu .face.front.paper::after{
+      }#embedded-menu .sheet.flipped .face.front .shade{ opacity: 0.16; }#embedded-menu .face.back .shade{ opacity: 0.16; }#embedded-menu .sheet.flipped .face.back .shade{ opacity: 0; }/* spine shading on paper faces */#embedded-menu .paper{ background: var(--paper); color: var(--ink); }#embedded-menu .face.front.paper::after{
         content: ""; position: absolute; inset: 0; pointer-events: none;
         background:
           linear-gradient(180deg, rgba(90, 60, 20, 0.09), rgba(90,60,20,0) 5%, rgba(90,60,20,0) 95%, rgba(90, 60, 20, 0.11)),
@@ -183,9 +146,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         background:
           linear-gradient(180deg, rgba(90, 60, 20, 0.09), rgba(90,60,20,0) 5%, rgba(90,60,20,0) 95%, rgba(90, 60, 20, 0.11)),
           linear-gradient(270deg, rgba(90, 60, 20, 0.15), rgba(90,60,20,0) 13%, rgba(90,60,20,0) 93%, rgba(90, 60, 20, 0.06));
-      }
-
-      /* ---------- Menu pages: red page, cream panel ----------
+      }/* ---------- Menu pages: red page, cream panel ----------
          Restyled after the reference videos: a deep-red page with a clean
          cream content rectangle set into it, bold red section heads like the DISHES / DRINKS
          columns, and each dish printed in English with its own food
@@ -196,6 +157,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
       }#embedded-menu .face.menu .page{
         margin: 11px;
         height: calc(100% - 22px);
+        overflow: hidden;
         background: linear-gradient(175deg, #faf3e0 0%, var(--paper) 55%, #f3ead2 100%);
         border-radius: 7px;
         box-shadow:
@@ -203,11 +165,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
           inset 0 0 0 4px #faf3e0,
           inset 0 0 0 5px rgba(160, 125, 44, 0.28);
         padding: 13px 19px 19px;
-      }
-      /* Star rating printed under the name on the house favourites */#embedded-menu .rate-line{ margin: 1px 0 0 26px; line-height: 1; }#embedded-menu .stars{ color: #b8860b; font-size: 9px; letter-spacing: 2.5px; line-height: 1; white-space: nowrap; }
-      /* fuller pages (Tea & Coffee, Cold Drinks) sit a touch tighter */#embedded-menu .page.dense li.item{ margin-bottom: 1px; padding-bottom: 1px; }#embedded-menu .page.dense .name{ font-size: 13.5px; line-height: 1.12; }#embedded-menu .page.dense .price{ font-size: 13.5px; }#embedded-menu .page.dense .rate-line{ margin-top: 0; }#embedded-menu .page.dense h2.sec{ margin-bottom: 6px; }#embedded-menu .page.dense li.item.has-photo .taped{ width: 56px; height: 42px; }#embedded-menu .page.dense .foot-note{ padding-top: 5px; margin-top: 2px; font-size: 12.5px; line-height: 1.4; }
-
-      /* ---------- Cover ---------- */#embedded-menu .cover{
+      }/* Star rating printed under the name on the house favourites */#embedded-menu .rate-line{ margin: 1px 0 0 26px; line-height: 1; }#embedded-menu .stars{ color: #b8860b; font-size: 9px; letter-spacing: 2.5px; line-height: 1; white-space: nowrap; }/* fuller pages (Tea & Coffee, Cold Drinks) sit a touch tighter */#embedded-menu .page.dense li.item{ margin-bottom: 1px; padding-bottom: 1px; }#embedded-menu .page.dense .name{ font-size: 13.5px; line-height: 1.12; }#embedded-menu .page.dense .price{ font-size: 13.5px; }#embedded-menu .page.dense .rate-line{ margin-top: 0; }#embedded-menu .page.dense h2.sec{ margin-bottom: 6px; }#embedded-menu .page.dense li.item.has-photo .taped{ width: 56px; height: 42px; }#embedded-menu .page.dense .foot-note{ padding-top: 5px; margin-top: 2px; font-size: 12.5px; line-height: 1.4; }/* ---------- Cover ---------- */#embedded-menu .cover{
         background:
           radial-gradient(120% 90% at 30% 20%, rgba(255, 190, 120, 0.14), rgba(0,0,0,0) 55%),
           linear-gradient(155deg, #8c2233 0%, var(--red) 45%, var(--red-deep) 100%);
@@ -272,9 +230,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         pointer-events: none;
       }#embedded-menu .backcover .seal{ width: 84px; height: 84px; }#embedded-menu .backcover .bc-name{
         font-family: "Marcellus", serif; font-size: 21px; letter-spacing: 0.22em; color: #f7ecd2; margin: 0;
-      }#embedded-menu .backcover .bc-addr{ font-size: 13px; letter-spacing: 0.14em; color: rgba(245,231,200,0.75); margin: 0; text-transform: uppercase; }
-
-      /* ---------- Menu pages ---------- */#embedded-menu .page{
+      }#embedded-menu .backcover .bc-addr{ font-size: 13px; letter-spacing: 0.14em; color: rgba(245,231,200,0.75); margin: 0; text-transform: uppercase; }/* ---------- Menu pages ---------- */#embedded-menu .page{
         padding: 16px 20px 22px;
         height: 100%;
         position: relative;
@@ -307,23 +263,21 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
         color: #fff; background: var(--accent); border-radius: 3px; padding: 1.5px 5px;
         white-space: nowrap; align-self: center;
-      }
-      /* Dotted leaders run from the item name across to its price,
+      }/* Dotted leaders run from the item name across to its price,
          like a classic printed menu. */#embedded-menu .dots{
         flex: 1 1 auto;
-        min-width: 14px;
+        min-width: 8px;
         height: 0.85em;
         border-bottom: 2px dotted rgba(140, 29, 47, 0.42);
-      }#embedded-menu .price{ font-size: 14.5px; font-weight: 700; color: var(--price); white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 12px; }#embedded-menu .price small{ font-size: 10.5px; font-weight: 600; }
-      /* First menu page: the price block never leaves its row — the dotted
-         leader and the dish name give way first, so the MMK label always
-         sits neatly inside the price area instead of spilling past it. */#embedded-menu .page.first-page .price{ flex: none; padding-left: 6px; }#embedded-menu .page.first-page .dots{ min-width: 6px; }#embedded-menu .page.first-page .name{ min-width: 0; }#embedded-menu .page.first-page .item-body{ overflow: hidden; }#embedded-menu li.item{ border-bottom: 1px solid rgba(140, 29, 47, 0.08); padding-bottom: 4px; }#embedded-menu li.item:last-child{ border-bottom: none; }
-
-      /* Each food photo sits beside the dish it belongs to — inside that
+      }#embedded-menu .price{ font-size: 14.5px; font-weight: 700; color: var(--price); white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 8px; flex: none; }#embedded-menu .price small{ font-size: 10.5px; font-weight: 600; }/* Every price stays inside its page, on every page. The price never
+         shrinks or wraps and the dotted leader gives way first. A row that
+         carries a tag (House Special, For Sharing) prints the tag on its
+         own line under the dish name, so a photo, a name, a tag and a
+         price never fight for one line — the fight that used to crush the
+         name out of sight on page 1 and push the MMK off the edge of the
+         cream panel on page 3. */#embedded-menu .row:has(.tag){ flex-wrap: wrap; row-gap: 3px; }#embedded-menu .row:has(.tag) .tag{ order: 10; margin-left: 26px; }#embedded-menu .row:has(.tag) .dots{ order: 3; }#embedded-menu .row:has(.tag) .price{ order: 4; }#embedded-menu li.item{ border-bottom: 1px solid rgba(140, 29, 47, 0.08); padding-bottom: 4px; }#embedded-menu li.item:last-child{ border-bottom: none; }/* Each food photo sits beside the dish it belongs to — inside that
          dish's own row, next to its name, dotted leader and price, the
-         way the reference menus place them. There is no photo band. */#embedded-menu .cols{ flex: 1; min-height: 0; }#embedded-menu .col-text{ width: 100%; min-width: 0; }#embedded-menu li.item.has-photo{ display: flex; align-items: center; gap: 11px; }#embedded-menu li.item.has-photo .item-body{ flex: 1 1 auto; min-width: 0; }#embedded-menu li.item.has-photo .taped{ flex: none; width: 82px; height: 64px; }
-
-      /* taped-on photos */#embedded-menu .taped{
+         way the reference menus place them. There is no photo band. */#embedded-menu .cols{ flex: 1; min-height: 0; }#embedded-menu .col-text{ width: 100%; min-width: 0; }#embedded-menu li.item.has-photo{ display: flex; align-items: center; gap: 11px; }#embedded-menu li.item.has-photo .item-body{ flex: 1 1 auto; min-width: 0; }#embedded-menu li.item.has-photo .taped{ flex: none; width: 82px; height: 64px; }/* taped-on photos */#embedded-menu .taped{
         position: relative;
         background: #fffdf6;
         padding: 5px 5px 7px;
@@ -349,12 +303,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         border-top: 1px solid rgba(140, 29, 47, 0.3);
         padding-top: 9px; margin-top: 6px;
         font-size: 14.5px; color: var(--accent); text-align: center; line-height: 1.6;
-      }
-
-      @media (max-width: 560px) {#embedded-menu .page{ padding: 16px 15px 20px; }#embedded-menu li.item.has-photo .taped{ width: 66px; height: 52px; }#embedded-menu .name, #embedded-menu .price{ font-size: 14.5px; }#embedded-menu li.item{ margin-bottom: 8px; }}
-      @media (max-height: 700px) {#embedded-menu .book-wrap{ min-height: 470px; }#embedded-menu .page{ padding: 15px 16px 20px; }#embedded-menu li.item{ margin-bottom: 8px; }#embedded-menu .name, #embedded-menu .price{ font-size: 14.5px; }#embedded-menu h2.sec{ font-size: 18px; margin-bottom: 7px; }#embedded-menu li.item.has-photo .taped{ width: 66px; height: 50px; }}
-      @media (prefers-reduced-motion: reduce) {#embedded-menu .sheet, #embedded-menu .shade, #embedded-menu .book, #embedded-menu .book-clip{ transition-duration: 0.01s; }}
-/* ---- embed overrides: fit inside the portfolio card ---- */
+      }@media (max-width: 560px){#embedded-menu .page{ padding: 16px 15px 20px; }#embedded-menu li.item.has-photo .taped{ width: 66px; height: 52px; }#embedded-menu .name, #embedded-menu .price{ font-size: 14.5px; }#embedded-menu li.item{ margin-bottom: 8px; }}@media (max-height: 700px){#embedded-menu .book-wrap{ min-height: 470px; }#embedded-menu .page{ padding: 15px 16px 20px; }#embedded-menu li.item{ margin-bottom: 8px; }#embedded-menu .name, #embedded-menu .price{ font-size: 14.5px; }#embedded-menu h2.sec{ font-size: 18px; margin-bottom: 7px; }#embedded-menu li.item.has-photo .taped{ width: 66px; height: 50px; }}@media (prefers-reduced-motion: reduce){#embedded-menu .sheet, #embedded-menu .shade, #embedded-menu .book, #embedded-menu .book-clip{ transition-duration: 0.01s; }}/* ---- embed overrides: fit inside the portfolio card ---- */
 #embedded-menu .stage{min-height:0}
 #embedded-menu .book-wrap{width:min(100%,480px)}
 #embedded-menu{border-radius:14px}
@@ -903,14 +852,6 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         </div>
 
       </div>
-      <div class="curl-layer" id="curlLayer" aria-hidden="true">
-        <div class="curl-under" id="curlUnder"></div>
-        <div class="curl-shadow-r" id="curlShadowR"></div>
-        <div class="curl-flat" id="curlFlat"></div>
-        <div class="curl-shadow-f" id="curlShadowF"></div>
-        <div class="curl-hilite" id="curlHilite"></div>
-        <div class="curl-flap" id="curlFlap"></div>
-      </div>
       </div>
       </div>
       <p class="sr-only" id="pageLabel" aria-live="polite">Cover</p>
@@ -939,25 +880,6 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         var f = 0;
         var animating = false;
 
-        /* Every face element in reading order, for the curl layer to clone:
-           sheet fronts and backs, then the back cover base. */
-        var faceEls = [];
-        sheets.forEach(function (sheet) {
-          faceEls.push(sheet.querySelector('.face.front'));
-          faceEls.push(sheet.querySelector('.face.back'));
-        });
-        faceEls.push(book.querySelector('.base'));
-        var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        var curlLayer = document.getElementById('curlLayer');
-        var curlUnder = document.getElementById('curlUnder');
-        var curlFlat = document.getElementById('curlFlat');
-        var curlFlap = document.getElementById('curlFlap');
-        var curlShadowR = document.getElementById('curlShadowR');
-        var curlShadowF = document.getElementById('curlShadowF');
-        var curlHilite = document.getElementById('curlHilite');
-
-        function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
         function shiftFor(face) { return face % 2 === 1 ? 100 : 0; }
 
@@ -1011,111 +933,11 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
           if (moveKind(a, b) === 'flip') stack(sheets[Math.floor(Math.max(a, b) / 2)]);
         }
 
-        /* ---------- Apple Books-style page curl ----------
-           A flip is drawn in the curl layer above the book: the page being
-           turned stays flat left of a curved fold, the part past the fold
-           is folded back over it showing the page's own back (mirrored and
-           faded, like print seen through paper), and the destination page
-           is revealed underneath, shadowed by the curl. The fold follows
-           the finger while dragging and eases when it settles. Only when
-           the curl completes does the book's real state change — in one
-           instant step under the final curl frame — so the page landed on
-           is the book's own page and nothing ever vanishes. */
-        var curlW = 1, curlH = 1;
-        function setupCurl(peelFace, revealFace) {
-          curlW = curlLayer.clientWidth || 1;
-          curlH = curlLayer.clientHeight || 1;
-          curlUnder.innerHTML = '';
-          var under = revealFace.cloneNode(true);
-          under.style.transform = 'none';
-          curlUnder.appendChild(under);
-          curlFlat.innerHTML = '';
-          curlFlat.appendChild(peelFace.cloneNode(true));
-          curlFlap.innerHTML = '';
-          var back = peelFace.cloneNode(true);
-          back.style.transform = 'scaleX(-1)';
-          curlFlap.appendChild(back);
-          var shade = document.createElement('div');
-          shade.className = 'curl-flap-shade';
-          curlFlap.appendChild(shade);
-          curlLayer.classList.add('on');
-        }
-
-        /* p runs 0 (page flat, untouched) to 1 (page fully turned).
-           Light version for low-end phones: the size is cached once per
-           turn (no layout reads per frame), the fold curve uses three
-           segments instead of six, and only one shadow element moves —
-           no highlight or second shadow layer is painted. */
-        function renderCurl(p) {
-          var W = curlW;
-          var H = curlH;
-          var fx = W * (1 - p);
-          var b = 18 * Math.sin(Math.PI * p);
-          var k, t;
-          var pts = ['0px 0px', fx.toFixed(1) + 'px 0px'];
-          for (k = 1; k < 3; k++) { t = k / 3; pts.push((fx - 4 * b * t * (1 - t)).toFixed(1) + 'px ' + (H * t).toFixed(1) + 'px'); }
-          pts.push(fx.toFixed(1) + 'px ' + H + 'px', '0px ' + H + 'px');
-          curlFlat.style.clipPath = 'polygon(' + pts.join(',') + ')';
-          var L0 = Math.max(0, W - 2 * fx);
-          var fpts = [L0.toFixed(1) + 'px 0px', (W - fx).toFixed(1) + 'px 0px'];
-          for (k = 1; k < 3; k++) { t = k / 3; fpts.push(((W - fx) - 4 * b * t * (1 - t)).toFixed(1) + 'px ' + (H * t).toFixed(1) + 'px'); }
-          fpts.push((W - fx).toFixed(1) + 'px ' + H + 'px', L0.toFixed(1) + 'px ' + H + 'px');
-          curlFlap.style.left = (2 * fx - W).toFixed(1) + 'px';
-          curlFlap.style.width = W + 'px';
-          curlFlap.style.clipPath = 'polygon(' + fpts.join(',') + ')';
-          curlFlap.style.display = (p > 0.002 && p < 0.998) ? 'block' : 'none';
-          curlShadowR.style.left = fx.toFixed(1) + 'px';
-          curlShadowR.style.opacity = String(0.95 * Math.sin(Math.PI * p));
-        }
-
-        /* v runs fromV to toV as the reader's progress; going backward is
-           the same curl played in reverse, the previous page unrolling
-           back over the current one from the left. */
-        function animateCurl(dirSign, fromV, toV, dur, ease, done) {
-          var start = null;
-          function step(ts) {
-            if (start === null) start = ts;
-            var t = dur > 0 ? Math.min((ts - start) / dur, 1) : 1;
-            var v = fromV + (toV - fromV) * ease(t);
-            renderCurl(dirSign > 0 ? v : 1 - v);
-            if (t < 1) window.requestAnimationFrame(step);
-            else done();
-          }
-          window.requestAnimationFrame(step);
-        }
-
-        /* Apply the landed state with no transition, while the final curl
-           frame still covers the book, then lift the curl layer away. */
-        function commitFlip(target) {
-          f = target;
-          book.style.transition = 'none';
-          sheets.forEach(function (sheet, i) {
-            sheet.style.transition = 'none';
-            sheet.style.transform = '';
-            sheet.classList.toggle('flipped', f > 2 * i);
-          });
-          stack(null);
-          frame(f);
-          void book.offsetWidth;
-          book.style.transition = '';
-          sheets.forEach(function (sheet) { sheet.style.transition = ''; });
-          curlLayer.classList.remove('on');
-        }
-
         function turn(dir) {
           if (animating) return;
           var target = f + dir;
           if (target < 0 || target > LAST) return;
           var kind = moveKind(f, target);
-          if (kind === 'flip' && !reduced) {
-            animating = true;
-            setupCurl(faceEls[dir > 0 ? f : target], faceEls[dir > 0 ? target : f]);
-            animateCurl(dir, 0, 1, 300, easeOutCubic, function () {
-              commitFlip(target);
-              animating = false;
-            });
-            return;
-          }
           animating = true;
           prepare(f, target);
           if (kind === 'flip') {
@@ -1143,7 +965,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
 
         clip.addEventListener('pointerdown', function (e) {
           if (animating) return;
-          drag = { id: e.pointerId, x: e.clientX, dx: 0, p: 0, v: 0, t0: performance.now(), mode: null, target: -1, kind: null, sheet: null, curl: false };
+          drag = { id: e.pointerId, x: e.clientX, dx: 0, p: 0, t0: performance.now(), mode: null, target: -1, kind: null, sheet: null };
           try { clip.setPointerCapture(e.pointerId); } catch (err) {}
         });
 
@@ -1158,27 +980,19 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
             drag.mode = 'go';
             drag.target = target;
             drag.kind = moveKind(f, target);
-            if (drag.kind === 'flip' && !reduced) {
-              drag.curl = true;
-              setupCurl(faceEls[dx < 0 ? f : target], faceEls[dx < 0 ? target : f]);
-            } else {
-              prepare(f, target);
-              book.style.transition = 'none';
-              if (drag.kind === 'flip') {
-                drag.sheet = sheets[Math.floor(Math.max(f, target) / 2)];
-                drag.sheet.style.transition = 'none';
-                drag.sheet.style.zIndex = '999';
-              }
+            prepare(f, target);
+            book.style.transition = 'none';
+            if (drag.kind === 'flip') {
+              drag.sheet = sheets[Math.floor(Math.max(f, target) / 2)];
+              drag.sheet.style.transition = 'none';
+              drag.sheet.style.zIndex = '999';
             }
           }
           if (drag.mode !== 'go') return;
           var w = book.getBoundingClientRect().width || 1;
           var p = Math.min(Math.abs(dx) / w, 1);
           drag.p = p;
-          if (drag.curl) {
-            drag.v = p;
-            renderCurl(drag.target > f ? p : 1 - p);
-          } else if (drag.kind === 'flip') {
+          if (drag.kind === 'flip') {
             var forward = drag.target > f;
             drag.sheet.style.transform = 'rotateY(' + (forward ? -180 * p : -180 + 180 * p) + 'deg)';
             book.style.transform = 'translateX(' + (forward ? 100 * p : 100 * (1 - p)) + '%)';
@@ -1193,22 +1007,6 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
           var d = drag;
           drag = null;
           if (d.mode !== 'go') return;
-          if (d.curl) {
-            var goCurl = commit && (d.v > 0.22 || Math.abs(d.dx) > 110);
-            animating = true;
-            if (goCurl) {
-              animateCurl(d.target > f ? 1 : -1, d.v, 1, Math.max(90, 200 * (1 - d.v)), easeOutCubic, function () {
-                commitFlip(d.target);
-                animating = false;
-              });
-            } else {
-              animateCurl(d.target > f ? 1 : -1, d.v, 0, Math.max(90, 200 * d.v), easeOutCubic, function () {
-                curlLayer.classList.remove('on');
-                animating = false;
-              });
-            }
-            return;
-          }
           var go = commit && (d.p > 0.22 || Math.abs(d.dx) > 110);
           book.style.transition = '';
           if (d.sheet) d.sheet.style.transition = '';
@@ -1245,7 +1043,7 @@ footer{text-align:center;color:#3d5a5a;font-size:13px;padding:10px}
         });
         clip.addEventListener('pointercancel', function () { endDrag(false); });
 
-        window.__resetSharmMenu = function () { animating = false; f = 0; curlLayer.classList.remove('on'); layout(); };
+        window.__resetSharmMenu = function () { animating = false; f = 0; layout(); };
 
         layout();
       })();
